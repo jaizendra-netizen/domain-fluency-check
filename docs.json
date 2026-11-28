@@ -1,0 +1,10 @@
+{
+  "name": "domain-fluency-check",
+  "description": "Elixir CLI self-assessment for domain fluency: the pause test, three markers heard in a live room, the three reps, constraint versus preference, and a 0-3 skill scale tally.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

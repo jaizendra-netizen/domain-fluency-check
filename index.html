@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>domain-fluency-check | OneGTMLab</title>
+<meta name="description" content="Elixir CLI self-assessment for domain fluency: the pause test, three markers heard in a live room, the three reps, constraint versus preference, and a 0-3 skill scale tally.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">domain-fluency-check</h1>
+<p dir="auto">An Elixir command-line self-assessment for the argument in<br>
+<a href="https://www.onegtmlab.dev/blog/domain-fluency-why-learning-the-space-is-not-the-same-as-being-fluent-in-it">Domain Fluency: Why Learning the Space Is Not the Same as Being Fluent In It</a>.<br>
+The post separates vocabulary (retrievable, the entry fee) from fluency (automatic, used correctly under pressure on a live<br>
+call). This tool turns its test, its three markers, its three reps and its constraint definition into commands. A person<br>
+answers; the code only counts. Elixir 1.14 or newer, no dependencies.</p>
+<h2 dir="auto">The pause test and the three markers</h2>
+<p dir="auto">Say your buyer's phrase for what you sell, out loud, on a live call, without translating it first. If you paused, you have<br>
+vocabulary. If you did not, look for the three markers anyone sitting in on the call can observe:</p>
+<ol dir="auto">
+<li>You hear the next objection before it arrives.</li>
+<li>You use their internal shorthand back to them, correctly.</li>
+<li>You know which stated requirement is actually negotiable.</li>
+</ol>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bin/fluency check --paused no --objection yes --shorthand wrong --negotiable no
+<span class="pl-c"><span class="pl-c">#</span> No pause, 1 of 3 markers present. Keep taking reps in live conversations.</span>
+<span class="pl-c"><span class="pl-c">#</span> Used wrongly: shorthand. Using shorthand slightly wrong is worse than not using it.</span></pre></div>
+<p dir="auto">Answers are <code class="notranslate">yes</code>, <code class="notranslate">no</code> or <code class="notranslate">wrong</code> (used, but not the way an insider would). A pause always reads as vocabulary.</p>
+<h2 dir="auto">Constraints, reps and the skill scale</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bin/fluency constraint regulatory   <span class="pl-c"><span class="pl-c">#</span> a regulatory or contractual obligation the buyer cannot waive</span>
+bin/fluency constraint technical    <span class="pl-c"><span class="pl-c">#</span> a technical reality that rules out whole categories of solution</span>
+bin/fluency constraint metric       <span class="pl-c"><span class="pl-c">#</span> an internal metric the buyer is measured on</span>
+bin/fluency constraint preference   <span class="pl-c"><span class="pl-c">#</span> not a constraint: it does not decide whether a deal is possible at all</span></pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bin/fluency reps --tickets 12 --calls 3 --constraints 1
+<span class="pl-c"><span class="pl-c">#</span> Read the last twenty support tickets: 8 tickets to go</span>
+<span class="pl-c"><span class="pl-c">#</span> Sit in on calls silently before you run them: 2 calls to go</span>
+<span class="pl-c"><span class="pl-c">#</span> Learn the two or three constraints that shape every deal: 1 constraint(s) to go</span></pre></div>
+<p dir="auto">The post's three reps are reading the last twenty support tickets, listening in on calls before running them (the five<br>
+calls here are an example target, not a rule), and learning the two or three constraints that shape every deal.</p>
+<p dir="auto"><code class="notranslate">bin/fluency matrix 3 2 1 0 1</code> tallies role scores on the post's scale (3 critical, 2 important, 1 useful, 0 not the job).</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">elixir -r lib/fluency.ex test/fluency_test.exs</pre></div>
+<p dir="auto">MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/domain-fluency-check">github.com/jaizendra-netizen/domain-fluency-check</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
